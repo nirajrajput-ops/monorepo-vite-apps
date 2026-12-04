@@ -1,0 +1,16 @@
+{
+  "name": "monorepo-vite-apps",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:todo": "npm run dev --workspace=apps/todo-list",
+    "dev:fitness": "npm run dev --workspace=apps/fitness-tracker",
+    "build": "npm run build --workspaces --if-present",
+    "build:todo": "npm run build --workspace=apps/todo-list",
+    "build:fitness": "npm run build --workspace=apps/fitness-tracker"
+  }
+}
