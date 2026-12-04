@@ -5,3 +5,5 @@ dist/
 *.local
 .env
 .env.*
+.pendo-build/
+apps/*/src/pendo-build.js
