@@ -22,6 +22,12 @@ export default function App() {
       { id: crypto.randomUUID(), name: trimmed, minutes: duration, date: new Date().toISOString() },
       ...prev,
     ]);
+    // Pendo Track Event: a workout passed validation and was added to the list.
+    window.pendo?.track("workout_logged", {
+      minutes: duration,
+      weeklyTotal: weeklyTotal + duration,
+      workoutCount: workouts.length + 1,
+    });
     setName("");
   }
 
