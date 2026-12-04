@@ -20,7 +20,16 @@ export default function App() {
   }
 
   function toggleTask(id: string) {
+    const task = tasks.find((t) => t.id === id);
     setTasks((prev) => prev.map((t) => (t.id === id ? { ...t, done: !t.done } : t)));
+    // Pendo Track Event: fires only when a task changes from not done to done, not when it's reopened.
+    if (task && !task.done) {
+      window.pendo?.track("task_completed", {
+        done: true,
+        remainingCount: tasks.filter((t) => !t.done).length - 1,
+        totalTaskCount: tasks.length,
+      });
+    }
   }
 
   function deleteTask(id: string) {
